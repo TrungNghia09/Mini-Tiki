@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiki - Mua Sắm Trực Tuyến Giá Tốt, Hàng Chính Hãng</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome Icon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- 1. TOP ANNOUNCEMENT BAR -->
+  <div class="top-bar">
+    Freeship đơn từ 45k, giảm nhiều hơn cùng <strong>FREESHIP XTRA</strong>
+  </div>
+
+  <!-- 2. HEADER -->
+  <header class="header">
+    <div class="container header-main">
+      <a href="#" class="logo">
+        <span class="logo-text">TIKI</span>
+        <span class="logo-sub">Tốt & Nhanh</span>
+      </a>
+
+      <div class="search-container">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="search-input" placeholder="Nhập tên sản phẩm cần tìm...">
+          <button id="search-btn">Tìm kiếm</button>
+        </div>
+        <div class="quick-keywords">
+          <a href="#">điện gia dụng</a>
+          <a href="#">xe cộ</a>
+          <a href="#">mẹ & bé</a>
+          <a href="#">khỏe đẹp</a>
+          <a href="#">nhà cửa</a>
+          <a href="#">sách</a>
+          <a href="#">thể thao</a>
+        </div>
+      </div>
+
+      <div class="user-actions">
+        <div class="action-item">
+          <i class="fa-solid fa-house"></i>
+          <span>Trang chủ</span>
+        </div>
+        <div class="action-item" id="account-btn" style="cursor: pointer;">
+          <i class="fa-regular fa-face-smile"></i>
+          <span id="user-display-name">Tài khoản</span>
+        </div>
+        <div class="action-item cart-item" id="cart-btn" style="cursor: pointer;">
+          <div class="cart-icon-wrapper">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-badge" id="cart-count">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Nút bấm kích hoạt Modal Địa Chỉ -->
+    <div class="container location-bar" id="location-trigger" style="cursor: pointer;">
+      <i class="fa-solid fa-location-dot"></i>
+      <span>Giao đến: <u id="current-location-text">Phường Long Bình, Thành phố Biên Hòa, Đồng Nai</u></span>
+    </div>
+
+    <div class="commitment-bar">
+      <div class="container commitment-content">
+        <span class="commit-title">Cam kết</span>
+        <span class="commit-item"><i class="fa-solid fa-circle-check"></i> 100% hàng thật</span>
+        <span class="commit-item"><i class="fa-solid fa-truck-fast"></i> Freeship mọi đơn</span>
+        <span class="commit-item"><i class="fa-solid fa-rotate-left"></i> Hoàn 200% nếu hàng giả</span>
+        <span class="commit-item"><i class="fa-solid fa-box-archive"></i> 30 ngày đổi trả</span>
+        <span class="commit-item"><i class="fa-solid fa-bolt"></i> Giao nhanh 2h</span>
+        <span class="commit-item"><i class="fa-solid fa-tag"></i> Giá siêu rẻ</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- 3. MAIN CONTENT -->
+  <main class="container main-layout">
+    <aside class="sidebar">
+      <h3>Danh Mục Sản Phẩm</h3>
+      <ul class="category-list">
+        <li><button class="cat-btn active" data-cat="all">Tất cả sản phẩm</button></li>
+        <li><button class="cat-btn" data-cat="tech">Điện Thoại - Máy Tính Bảng</button></li>
+        <li><button class="cat-btn" data-cat="fashion">Thời Trang - Phụ Kiện</button></li>
+        <li><button class="cat-btn" data-cat="books">Sách & Văn Phòng Phẩm</button></li>
+        <li><button class="cat-btn" data-cat="mom-baby">Đồ chơi & Mẹ bé</button></li>
+        <li><button class="cat-btn" data-cat="home">Điện gia dụng</button></li>
+      </ul>
+
+      <!-- BỘ LỌC SẢN PHẨM -->
+      <div class="filter-group" style="margin-top: 24px; border-top: 1px solid #eee; padding-top: 16px;">
+        <h3 style="font-size: 15px; margin-bottom: 12px;">Khoảng Giá</h3>
+        <div class="price-range-inputs" style="display: flex; gap: 8px; align-items: center; margin-bottom: 10px;">
+          <input type="number" id="price-min" placeholder="Từ" style="width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px;">
+          <span>-</span>
+          <input type="number" id="price-max" placeholder="Đến" style="width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 4px; font-size: 13px;">
+        </div>
+        <button id="btn-apply-price" style="width: 100%; background: #0b74e5; color: #fff; border: none; padding: 6px; border-radius: 4px; cursor: pointer; font-size: 13px;">Áp dụng</button>
+      </div>
+
+      <div class="filter-group" style="margin-top: 20px;">
+        <h3 style="font-size: 15px; margin-bottom: 10px;">Đánh Giá</h3>
+        <ul style="list-style: none; padding: 0; font-size: 13px; line-height: 2;">
+          <li><label style="cursor: pointer;"><input type="checkbox" name="rating" value="5"> <i class="fa-solid fa-star" style="color: #ffc107;"></i> Từ 5 sao</label></li>
+          <li><label style="cursor: pointer;"><input type="checkbox" name="rating" value="4"> <i class="fa-solid fa-star" style="color: #ffc107;"></i> Từ 4 sao</label></li>
+          <li><label style="cursor: pointer;"><input type="checkbox" name="rating" value="3"> <i class="fa-solid fa-star" style="color: #ffc107;"></i> Từ 3 sao</label></li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="main-right-content">
+      <section class="hero-section">
+        <!-- ĐÃ CẬP NHẬT: BANNER CHUẨN ĐẸP TIKI (2 ẢNH SONG SONG + NÚT TRÒN) -->
+        <div class="slider-container">
+          <div class="slider-track" id="slider-track">
+            
+            <!-- Slide 1: 2 Banner song song -->
+            <div class="slide">
+              <div class="banner-item">
+                <img src="https://salt.tikicdn.com/cache/w750/ts/tikimsp/40/96/82/ae9c7d9028051752b4f170ee0793ce8f.png.webp" alt="Banner 1">
+              </div>
+              <div class="banner-item">
+                <img src="https://salt.tikicdn.com/cache/w1240/ts/brickv2og/05/03/6e/c9ac2822ea8b9909f9b876792dd9df51.png.webp" alt="Banner 2">
+              </div>
+            </div>
+
+            <!-- Slide 2: 2 Banner song song -->
+            <div class="slide">
+              <div class="banner-item">
+                <img src="https://salt.tikicdn.com/cache/w1240/ts/brickv2og/93/6f/4e/ef2a8d2da77d8b2f5e7d42fb4b5a84c8.png.webp" alt="Banner 3">
+              </div>
+              <div class="banner-item">
+                <img src="https://salt.tikicdn.com/cache/w1240/ts/brickv2og/6a/15/8f/c06100471007d40475d7c0cf0e4e9f47.jpg.webp" alt="Banner 4">
+              </div>
+            </div>
+
+            <!-- Slide 3: 1 Banner rộng -->
+            <div class="slide">
+              <div class="banner-item full-banner">
+                <img src="https://salt.tikicdn.com/cache/w1240/ts/brickv2og/86/e4/d8/57d163540148fb00413953bd5f22392c.jpg.webp" alt="Banner 5">
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Nút điều hướng Trái / Phải -->
+          <button class="slider-btn prev-btn" id="prev-slide"><i class="fa-solid fa-chevron-left"></i></button>
+          <button class="slider-btn next-btn" id="next-slide"><i class="fa-solid fa-chevron-right"></i></button>
+
+          <!-- Dấu chấm tròn chuyển trang -->
+          <div class="slider-dots" id="slider-dots"></div>
+        </div>
+
+        <div class="hero-widgets">
+          <a href="#" class="widget-item">
+            <div class="widget-icon bg-cart"><i class="fa-solid fa-cart-shopping"></i></div>
+            <span>Đại Siêu Thị</span>
+          </a>
+          <a href="#" class="widget-item">
+            <div class="widget-icon bg-cool"><i class="fa-solid fa-snowflake"></i></div>
+            <span>Giải Nhiệt Hè</span>
+          </a>
+          <a href="#" class="widget-item">
+            <div class="widget-icon bg-sale"><i class="fa-solid fa-percent"></i></div>
+            <span>Xả Kho Nửa Giá</span>
+          </a>
+          <a href="#" class="widget-item">
+            <div class="widget-icon bg-vip"><i class="fa-solid fa-crown"></i></div>
+            <span>Tiki Exchange</span>
+          </a>
+          <a href="#" class="widget-item">
+            <div class="widget-icon bg-store"><i class="fa-solid fa-store"></i></div>
+            <span>Tiki Trading</span>
+          </a>
+          <a href="#" class="widget-item">
+            <div class="widget-icon bg-coupon"><i class="fa-solid fa-ticket"></i></div>
+            <span>Hot Coupon</span>
+          </a>
+          <a href="#" class="widget-item">
+            <div class="widget-icon bg-fast"><i class="fa-solid fa-bolt"></i></div>
+            <span>Giao Nhanh 2H</span>
+          </a>
+        </div>
+      </section>
+
+      <section class="content">
+        <div class="section-title">
+          <h2>Gợi Ý Hôm Nay</h2>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 4. FLOATING WIDGETS -->
+  <div class="floating-widgets">
+    <div class="app-btn">
+      <div class="float-icon-wrap">
+        <i class="fa-solid fa-qrcode"></i>
+      </div>
+      <span>Tải App<br>nhận quà</span>
+    </div>
+
+    <div class="float-btn-group">
+      <div class="ai-btn" id="ai-chat-btn" style="cursor: pointer;">
+        <i class="fa-solid fa-robot"></i>
+        <span>Trợ lý</span>
+      </div>
+      <div class="news-btn">
+        <i class="fa-solid fa-comment-dots"></i>
+        <span>Tin mới</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- CỬA SỔ CHAT TRỢ LÝ AI -->
+  <div class="ai-chat-box" id="ai-chat-box" style="display: none; position: fixed; bottom: 80px; right: 20px; width: 340px; height: 450px; background: #fff; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.2); z-index: 1000; flex-direction: column; overflow: hidden;">
+    <div class="chat-header" style="background: #0b74e5; color: #fff; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; font-weight: bold;">
+      <span><i class="fa-solid fa-robot"></i> Trợ lý Tiki AI</span>
+      <span id="close-ai-chat" style="cursor: pointer; font-size: 18px;">&times;</span>
+    </div>
+    <div class="chat-messages" id="chat-messages" style="flex: 1; padding: 12px; overflow-y: auto; background: #f8f9fa; display: flex; flex-direction: column; gap: 10px;">
+      <div class="msg bot-msg" style="background: #e9ecef; color: #333; padding: 8px 12px; border-radius: 8px; max-width: 80%; align-self: flex-start; font-size: 13px;">
+        Xin chào! Mình là trợ lý AI Tiki. Bạn cần mình gợi ý món đồ nào hôm nay?
+      </div>
+    </div>
+    <div class="chat-input-area" style="display: flex; padding: 10px; border-top: 1px solid #eee; background: #fff;">
+      <input type="text" id="chat-input" placeholder="Nhập câu hỏi..." style="flex: 1; border: 1px solid #ccc; border-radius: 20px; padding: 8px 12px; font-size: 13px; outline: none;">
+      <button id="send-chat-btn" style="background: #0b74e5; color: #fff; border: none; border-radius: 50%; width: 34px; height: 34px; margin-left: 8px; cursor: pointer;"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+  </div>
+
+  <!-- 5. FOOTER STANDARD TIKI -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-columns">
+        <div class="footer-col">
+          <h4>Hỗ trợ khách hàng</h4>
+          <p class="hotline">Hotline: <strong>1900-6035</strong><br><small>(1000 đ/phút, 8-21h)</small></p>
+          <ul>
+            <li><a href="#">Các câu hỏi thường gặp</a></li>
+            <li><a href="#">Gửi yêu cầu hỗ trợ</a></li>
+            <li><a href="#">Hướng dẫn đặt hàng</a></li>
+            <li><a href="#">Phương thức vận chuyển</a></li>
+            <li><a href="#">Chính sách đổi trả</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Về Tiki</h4>
+          <ul>
+            <li><a href="#">Giới thiệu Tiki</a></li>
+            <li><a href="#">Tiki Blog</a></li>
+            <li><a href="#">Tuyển dụng</a></li>
+            <li><a href="#">Chính sách bảo mật</a></li>
+            <li><a href="#">Điều khoản sử dụng</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Hợp tác và liên kết</h4>
+          <ul>
+            <li><a href="#">Quy chế hoạt động Sàn GDTMĐT</a></li>
+            <li><a href="#">Bán hàng cùng Tiki</a></li>
+          </ul>
+          <h4 style="margin-top: 16px;">Chính sách</h4>
+          <ul>
+            <li><a href="#">Chính sách về giá cả</a></li>
+            <li><a href="#">Chính sách thanh toán</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Phương thức thanh toán</h4>
+          <div class="pay-badge-grid">
+            <span class="pay-card brand-tiki">TIKI</span>
+            <span class="pay-card brand-visa">VISA</span>
+            <span class="pay-card brand-master">MASTER</span>
+            <span class="pay-card brand-momo">MOMO</span>
+          </div>
+          <h4 style="margin-top: 16px;">Dịch vụ giao hàng</h4>
+          <span class="tikinow-logo-text">TIKINOW</span>
+        </div>
+
+        <div class="footer-col">
+          <h4>Kết nối với chúng tôi</h4>
+          <div class="social-links-circle">
+            <a href="#" class="social-icon fb"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="social-icon yt"><i class="fa-brands fa-youtube"></i></a>
+          </div>
+          <h4 style="margin-top: 16px;">Tải ứng dụng trên điện thoại</h4>
+          <div class="app-download-box">
+            <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=70x70&data=https://tiki.vn" alt="QR App">
+            <div class="app-stores-buttons">
+              <a href="#" class="store-btn-link">App Store</a>
+              <a href="#" class="store-btn-link">Google Play</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <hr class="footer-divider">
+
+      <div class="company-info">
+        <h3>Công ty TNHH TI KI</h3>
+        <p>208 Cô Bắc, Phường Cầu Ông Lãnh, Thành phố Hồ Chí Minh, Việt Nam</p>
+      </div>
+      <div class="seo-text">
+        <h3>Tiki - Thật nhanh, thật chất lượng, thật rẻ</h3>
+        <p>Với hàng triệu sản phẩm từ các thương hiệu, cửa hàng uy tín, hàng nghìn loại mặt hàng từ Điện thoại smartphone tới Rau củ quả tươi, kèm theo dịch vụ giao hàng siêu tốc TikiNOW...</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================== -->
+  <!-- MODALS SYSTEM                              -->
+  <!-- ========================================== -->
+
+  <!-- 1. MODAL ĐĂNG NHẬP -->
+  <div class="modal-overlay" id="account-modal">
+    <div class="modal-content tiki-auth-modal" style="position: relative;">
+      <span class="close-modal" id="close-account-modal" style="position: absolute; top: 12px; right: 16px; cursor: pointer; font-size: 24px; z-index: 10;">&times;</span>
+
+      <!-- View Đăng nhập bằng SĐT -->
+      <div class="auth-left" id="auth-view-phone">
+        <h2>Xin chào,</h2>
+        <p class="auth-sub">Đăng nhập hoặc Tạo tài khoản</p>
+
+        <div class="input-group" style="margin-bottom: 16px;">
+          <input type="tel" id="login-phone-input" placeholder="Số điện thoại" style="width: 100%; padding: 10px 0; border: none; border-bottom: 1px solid #ccc; outline: none; font-size: 15px;">
+        </div>
+
+        <div class="auth-agree">
+          <input type="checkbox" checked id="auth-agree-chk">
+          <label for="auth-agree-chk">Bằng việc tiếp tục, bạn đã đồng ý với <a href="#">Điều khoản dịch vụ</a> & <a href="#">Chính sách bảo mật</a> của Tiki.</label>
+        </div>
+
+        <button class="btn-continue btn-red-submit" id="btn-submit-login" style="background: #ff424e; color: white; border: none; width: 100%; padding: 12px; border-radius: 4px; font-size: 16px; font-weight: 500; cursor: pointer; margin-top: 10px;">Tiếp Tục</button>
+
+        <div class="btn-email-login" id="btn-switch-email" style="cursor: pointer; text-align: center; margin-top: 15px; color: #0b74e5; font-size: 14px;">Đăng nhập bằng email</div>
+
+        <div class="auth-divider">
+          <span>Hoặc tiếp tục bằng</span>
+        </div>
+
+        <div class="social-login-btns">
+          <button class="btn-social fb"><i class="fa-brands fa-facebook-f"></i></button>
+          <button class="btn-social gg"><i class="fa-brands fa-google"></i></button>
+        </div>
+      </div>
+
+      <!-- View Đăng nhập bằng Email -->
+      <div class="auth-left" id="auth-view-email" style="display: none;">
+        <button class="btn-back-auth" id="btn-back-phone" style="border: none; background: none; cursor: pointer; font-size: 18px; margin-bottom: 12px; color: #787878;">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <h2>Đăng nhập bằng email</h2>
+        <p class="auth-sub">Nhập email và mật khẩu tài khoản Tiki</p>
+
+        <div class="input-group" style="margin-bottom: 16px;">
+          <input type="email" placeholder="abc@email.com" id="email-input" style="width: 100%; padding: 10px 0; border: none; border-bottom: 1px solid #ccc; outline: none; font-size: 15px;">
+          <div id="email-error" style="color: #ff424e; font-size: 12px; margin-top: 4px; display: none;"></div>
+        </div>
+        
+        <div class="input-group password-group" style="position: relative; margin-bottom: 24px;">
+          <input type="password" placeholder="Mật khẩu" id="password-input" style="width: 100%; padding: 10px 0; border: none; border-bottom: 1px solid #ccc; outline: none; font-size: 15px;">
+          <span class="toggle-password-text" id="toggle-pwd" style="position: absolute; right: 0; top: 10px; color: #0b74e5; cursor: pointer; font-size: 13px;">Hiện</span>
+        </div>
+
+        <button class="btn-continue btn-red-submit" id="btn-submit-email-login" style="background: #ff424e; color: white; border: none; width: 100%; padding: 12px; border-radius: 4px; font-weight: 500; cursor: pointer;">Đăng nhập</button>
+
+        <div class="email-auth-footer" style="margin-top: 16px; font-size: 13px;">
+          <a href="#" class="link-forgot" style="color: #0b74e5; text-decoration: none; display: block; margin-bottom: 8px;">Quên mật khẩu?</a>
+          <p style="color: #787878;">Chưa có tài khoản? <a href="#" class="link-register" style="color: #0b74e5; text-decoration: none;">Tạo tài khoản</a></p>
+        </div>
+      </div>
+
+      <div class="auth-right">
+        <div class="gift-banner-content">
+          <span class="gift-badge">Tặng bạn mới</span>
+          
+          <div class="gift-card">
+            <span class="gift-logo">TIKI</span>
+            <span>Giảm 20%</span>
+          </div>
+
+          <div class="gift-card green">
+            <i class="fa-solid fa-truck-fast"></i>
+            <span>Freeship 50K</span>
+          </div>
+
+          <p class="gift-text-bottom">Cho đơn hàng đầu tiên trên App</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. MODAL GIỎ HÀNG -->
+  <div class="modal-overlay" id="cart-modal">
+    <div class="modal-content" style="width: 500px; max-width: 90%; position: relative; padding: 24px; border-radius: 8px;">
+      <span class="close-modal" id="close-cart-modal" style="position: absolute; top: 12px; right: 16px; cursor: pointer; font-size: 24px;">&times;</span>
+      <h3 style="font-size: 18px; color: #27272a; padding-bottom: 12px; border-bottom: 1px solid #eee;">Giỏ hàng của bạn</h3>
+
+      <div class="cart-items-list" id="cart-items-container"></div>
+
+      <div class="payment-methods-section" style="margin-top: 16px; padding-top: 12px; border-top: 1px solid #eee;">
+        <div style="font-weight: bold; font-size: 14px; margin-bottom: 8px;">Chọn phương thức thanh toán:</div>
+        <div style="display: flex; flex-direction: column; gap: 8px; font-size: 13px;">
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="radio" name="payment_method" value="cod" checked>
+            <span><i class="fa-solid fa-money-bill-1-wave" style="color:#22c55e; width: 20px;"></i> Thanh toán tiền mặt (COD)</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="radio" name="payment_method" value="card">
+            <span><i class="fa-solid fa-credit-card" style="color:#1a1f71; width: 20px;"></i> Thẻ Quốc tế Visa, Master, JCB</span>
+          </label>
+          <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+            <input type="radio" name="payment_method" value="momo">
+            <span><i class="fa-solid fa-wallet" style="color:#a50064; width: 20px;"></i> Ví MoMo</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="cart-footer" style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-size: 14px; color: #333;">Tổng tiền:</span>
+        <span style="font-size: 20px; font-weight: bold; color: #ff424e;" id="cart-total-price">0 ₫</span>
+      </div>
+      <button class="btn-checkout" id="btn-checkout" style="width: 100%; margin-top: 12px; background: #ff424e; color: #fff; border: none; padding: 12px; border-radius: 4px; font-weight: bold; cursor: pointer;">Tiến Hành Thanh Toán</button>
+    </div>
+  </div>
+
+  <!-- 3. MODAL ĐỊA CHỈ GIAO HÀNG -->
+  <div class="modal-overlay" id="location-modal">
+    <div class="modal-content" style="width: 500px; max-width: 90%; padding: 24px; border-radius: 8px; position: relative;">
+      <span class="close-modal" id="close-location-modal" style="position: absolute; top: 12px; right: 16px; cursor: pointer; font-size: 24px;">&times;</span>
+      
+      <h3 style="font-size: 18px; font-weight: 500; text-align: center; margin-bottom: 12px;">Địa chỉ giao hàng</h3>
+      
+      <p style="font-size: 13px; color: #787878; text-align: center; line-height: 1.4; margin-bottom: 16px;">
+        Hãy chọn địa chỉ nhận hàng để được dự báo thời gian giao hàng cùng phí đóng gói, vận chuyển một cách chính xác nhất.
+      </p>
+
+      <button id="btn-login-from-address" style="width: 100%; background: #fbe067; color: #333; border: none; padding: 10px; border-radius: 4px; font-weight: 500; cursor: pointer; margin-bottom: 16px; font-size: 14px;">
+        Đăng nhập để chọn địa chỉ giao hàng
+      </button>
+
+      <div style="display: flex; align-items: center; margin-bottom: 16px; color: #808089; font-size: 13px;">
+        <div style="flex: 1; height: 1px; background: #eee;"></div>
+        <span style="padding: 0 12px;">hoặc</span>
+        <div style="flex: 1; height: 1px; background: #eee;"></div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 10px; font-size: 14px; margin-bottom: 16px;">
+        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+          <input type="radio" name="address-option" value="saved">
+          <span>Phường Long Bình, Thành phố Biên Hòa, Đồng Nai</span>
+        </label>
+        <label style="display: flex; align-items: center; gap: 10px; cursor: pointer;">
+          <input type="radio" name="address-option" value="other" checked>
+          <span>Chọn khu vực giao hàng khác</span>
+        </label>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 12px; background: #fafafa; padding: 12px; border-radius: 6px;">
+        <div style="display: flex; align-items: center;">
+          <label style="width: 130px; font-size: 13px; color: #333;">Tỉnh/Thành phố</label>
+          <select id="select-city" style="flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 4px; background: #fff; font-size: 13px;">
+            <option value="">Vui lòng chọn tỉnh/thành phố</option>
+            <option value="Hồ Chí Minh">TP. Hồ Chí Minh</option>
+            <option value="Hà Nội">TP. Hà Nội</option>
+            <option value="Đồng Nai">Đồng Nai</option>
+          </select>
+        </div>
+        <div style="display: flex; align-items: center;">
+          <label style="width: 130px; font-size: 13px; color: #333;">Quận/Huyện</label>
+          <select id="select-district" style="flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 4px; background: #fff; font-size: 13px;">
+            <option value="">Vui lòng chọn quận/huyện</option>
+          </select>
+        </div>
+        <div style="display: flex; align-items: center;">
+          <label style="width: 130px; font-size: 13px; color: #333;">Phường/Xã</label>
+          <select id="select-ward" style="flex: 1; padding: 8px; border: 1px solid #ddd; border-radius: 4px; background: #fff; font-size: 13px;">
+            <option value="">Vui lòng chọn phường/xã</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="btn-save-location" style="width: 100%; background: #ff424e; color: #fff; border: none; padding: 12px; border-radius: 4px; font-weight: bold; cursor: pointer; margin-top: 16px; font-size: 14px;">
+        GIAO ĐẾN ĐỊA CHỈ NÀY
+      </button>
+    </div>
+  </div>
+
+  <!-- 4. MODAL XEM CHI TIẾT SẢN PHẨM -->
+  <div class="modal-overlay" id="product-detail-modal">
+    <div class="modal-content" style="width: 700px; max-width: 95%; padding: 24px; border-radius: 8px; display: flex; gap: 20px; position: relative;">
+      <span class="close-modal" id="close-product-modal" style="position: absolute; top: 12px; right: 16px; cursor: pointer; font-size: 24px; z-index: 10;">&times;</span>
+      
+      <div class="pd-left" style="flex: 1;">
+        <img id="pd-image" src="" alt="Sản phẩm" style="width: 100%; border-radius: 8px; object-fit: cover;">
+      </div>
+      <div class="pd-right" style="flex: 1.2; display: flex; flex-direction: column; justify-content: space-between;">
+        <div>
+          <h2 id="pd-title" style="font-size: 18px; margin-bottom: 8px;"></h2>
+          <div id="pd-price" style="font-size: 22px; font-weight: bold; color: #ff424e; margin-bottom: 12px;"></div>
+          <p id="pd-desc" style="font-size: 14px; color: #555; line-height: 1.5; margin-bottom: 16px;"></p>
+        </div>
+        <button id="pd-add-to-cart-btn" style="background: #ff424e; color: #fff; border: none; padding: 12px; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 15px;">Thêm Vào Giỏ Hàng</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
